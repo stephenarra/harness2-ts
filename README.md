@@ -4,7 +4,22 @@
 
 `harness2-ts` improves an agent's runtime harness — instructions, guardrails, tool guidance, skills, and memory — without hand-labeled training data. Each optimization loop runs a **Propose → Probe → Compose → Reflect** cycle: candidate harness patches are proposed, executed against real tasks in isolation, compared behaviorally to a reference run, composed only when they earn adoption, and reflected into evidence-gated lessons that persist for future runs.
 
+> **What `harness2-ts` is (and isn't)**
+> - **Is:** An offline/CI harness optimizer that wraps your existing Vercel AI SDK, Mastra, or custom agent and outputs a static, Git-diffable `harness.json`.
+> - **Isn't:** A new agent runtime, a model fine-tuning/RL framework, or a labeled benchmark suite—model weights stay frozen and no ground-truth grader is required.
+
 ## How it works
+
+```mermaid
+flowchart LR
+  A["1. Reference Run<br/>(Baseline Harness)"] --> B["2. Propose<br/>(Invariant + Domain Patches)"]
+  B --> C["3. Probe (Isolated)<br/>(ToolReplay / Workspace)"]
+  C --> D["4. Compose<br/>(Behavioral Contrasts)"]
+  D -->|Adopt| E["5. Reflect<br/>(Evidence-Gated Lessons)"]
+  D -->|Keep Baseline| F["No Change"]
+  E --> G[("ImprovementStore<br/>(.harness-store/)")]
+  G -.->|Retrieved Lessons| B
+```
 
 1. **Reference** — Run the task with the baseline `HarnessSurface` and record observable behavior.
 2. **Propose** — Generate scoped `invariant` and `domain` `HarnessPatch` candidates, incorporating prior lessons. Each patch must state an explicit behavioral hypothesis.
@@ -38,6 +53,21 @@ pnpm demo
 pnpm --filter incident-triage run optimize
 # or force demo mode explicitly
 pnpm --filter incident-triage run optimize -- --demo
+```
+
+Sample diff produced by `pnpm demo` (zero API keys required):
+
+```diff
+--- harness 1.0.0
++++ harness 1.0.2
+~ version: 1.0.0 -> 1.0.2
+~ instructions
+- You are a helpful assistant.
++ You are a careful support specialist. Follow this task closely: Handle a refund request for an order marked as delivered. Verify important refund details before acting.
+~ guardrails
++ Verify refund details before taking any irreversible action.
++ Confirm refund facts with the user or evidence before proceeding.
++ toolGuidance.lookup_refund: Use lookup_refund to verify refund information for support tasks.
 ```
 
 The incident-triage example writes its store to `examples/incident-triage/.harness-store/` (gitignored). You can inspect it with the CLI after building:
