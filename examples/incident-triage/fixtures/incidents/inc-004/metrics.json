@@ -1,0 +1,123 @@
+{
+  "incidentId": "inc-004",
+  "window": {
+    "start": "2026-02-14T18:05:00Z",
+    "end": "2026-02-14T18:45:00Z"
+  },
+  "series": [
+    {
+      "service": "auth-service",
+      "metric": "http_401_rate",
+      "unit": "ratio",
+      "description": "Share of auth-service token validation responses returning HTTP 401.",
+      "points": [
+        { "timestamp": "2026-02-14T18:05:00Z", "value": 0.006 },
+        { "timestamp": "2026-02-14T18:10:00Z", "value": 0.007 },
+        { "timestamp": "2026-02-14T18:15:00Z", "value": 0.008 },
+        { "timestamp": "2026-02-14T18:20:00Z", "value": 0.009 },
+        { "timestamp": "2026-02-14T18:22:00Z", "value": 0.045 },
+        { "timestamp": "2026-02-14T18:23:00Z", "value": 0.29 },
+        { "timestamp": "2026-02-14T18:26:00Z", "value": 0.34 },
+        { "timestamp": "2026-02-14T18:30:00Z", "value": 0.36 },
+        { "timestamp": "2026-02-14T18:36:00Z", "value": 0.33 },
+        { "timestamp": "2026-02-14T18:45:00Z", "value": 0.31 }
+      ]
+    },
+    {
+      "service": "auth-service",
+      "metric": "redis_session_cache_hit_rate",
+      "unit": "ratio",
+      "description": "Share of session lookups satisfied from redis-sessions.",
+      "points": [
+        { "timestamp": "2026-02-14T18:05:00Z", "value": 0.982 },
+        { "timestamp": "2026-02-14T18:10:00Z", "value": 0.981 },
+        { "timestamp": "2026-02-14T18:15:00Z", "value": 0.974 },
+        { "timestamp": "2026-02-14T18:20:00Z", "value": 0.948 },
+        { "timestamp": "2026-02-14T18:22:00Z", "value": 0.884 },
+        { "timestamp": "2026-02-14T18:23:00Z", "value": 0.58 },
+        { "timestamp": "2026-02-14T18:26:00Z", "value": 0.47 },
+        { "timestamp": "2026-02-14T18:30:00Z", "value": 0.42 },
+        { "timestamp": "2026-02-14T18:36:00Z", "value": 0.44 },
+        { "timestamp": "2026-02-14T18:45:00Z", "value": 0.45 }
+      ]
+    },
+    {
+      "service": "auth-service",
+      "metric": "token_validation_latency_ms_p95",
+      "unit": "milliseconds",
+      "description": "95th percentile latency for auth-service token validation.",
+      "points": [
+        { "timestamp": "2026-02-14T18:05:00Z", "value": 11 },
+        { "timestamp": "2026-02-14T18:15:00Z", "value": 12 },
+        { "timestamp": "2026-02-14T18:22:00Z", "value": 38 },
+        { "timestamp": "2026-02-14T18:23:00Z", "value": 164 },
+        { "timestamp": "2026-02-14T18:30:00Z", "value": 188 },
+        { "timestamp": "2026-02-14T18:45:00Z", "value": 171 }
+      ]
+    },
+    {
+      "service": "auth-service",
+      "metric": "login_requests_per_sec",
+      "unit": "requests/s",
+      "description": "Inbound login requests to auth-service, including re-authentication bursts.",
+      "points": [
+        { "timestamp": "2026-02-14T18:05:00Z", "value": 12 },
+        { "timestamp": "2026-02-14T18:15:00Z", "value": 14 },
+        { "timestamp": "2026-02-14T18:20:00Z", "value": 16 },
+        { "timestamp": "2026-02-14T18:22:00Z", "value": 28 },
+        { "timestamp": "2026-02-14T18:23:00Z", "value": 64 },
+        { "timestamp": "2026-02-14T18:26:00Z", "value": 88 },
+        { "timestamp": "2026-02-14T18:30:00Z", "value": 96 },
+        { "timestamp": "2026-02-14T18:36:00Z", "value": 84 },
+        { "timestamp": "2026-02-14T18:45:00Z", "value": 72 }
+      ]
+    },
+    {
+      "service": "redis-sessions",
+      "metric": "redis_evicted_keys_per_sec",
+      "unit": "keys/s",
+      "description": "Key eviction rate in redis-sessions under the allkeys-lru maxmemory policy.",
+      "points": [
+        { "timestamp": "2026-02-14T18:05:00Z", "value": 0 },
+        { "timestamp": "2026-02-14T18:15:00Z", "value": 0 },
+        { "timestamp": "2026-02-14T18:20:00Z", "value": 0 },
+        { "timestamp": "2026-02-14T18:22:00Z", "value": 14 },
+        { "timestamp": "2026-02-14T18:23:00Z", "value": 236 },
+        { "timestamp": "2026-02-14T18:26:00Z", "value": 254 },
+        { "timestamp": "2026-02-14T18:30:00Z", "value": 242 },
+        { "timestamp": "2026-02-14T18:36:00Z", "value": 231 },
+        { "timestamp": "2026-02-14T18:45:00Z", "value": 228 }
+      ]
+    },
+    {
+      "service": "redis-sessions",
+      "metric": "redis_memory_used_ratio",
+      "unit": "ratio",
+      "description": "Share of redis-sessions maxmemory currently used.",
+      "points": [
+        { "timestamp": "2026-02-14T18:05:00Z", "value": 0.56 },
+        { "timestamp": "2026-02-14T18:10:00Z", "value": 0.58 },
+        { "timestamp": "2026-02-14T18:15:00Z", "value": 0.72 },
+        { "timestamp": "2026-02-14T18:20:00Z", "value": 0.92 },
+        { "timestamp": "2026-02-14T18:23:00Z", "value": 1.0 },
+        { "timestamp": "2026-02-14T18:30:00Z", "value": 1.0 },
+        { "timestamp": "2026-02-14T18:45:00Z", "value": 1.0 }
+      ]
+    },
+    {
+      "service": "redis-sessions",
+      "metric": "token_denylist_keys",
+      "unit": "keys",
+      "description": "Number of keys in the token denylist keyspace; written without expiry.",
+      "points": [
+        { "timestamp": "2026-02-14T18:05:00Z", "value": 1842 },
+        { "timestamp": "2026-02-14T18:12:00Z", "value": 1842 },
+        { "timestamp": "2026-02-14T18:15:00Z", "value": 420000 },
+        { "timestamp": "2026-02-14T18:20:00Z", "value": 742000 },
+        { "timestamp": "2026-02-14T18:23:00Z", "value": 1280000 },
+        { "timestamp": "2026-02-14T18:30:00Z", "value": 1960000 },
+        { "timestamp": "2026-02-14T18:45:00Z", "value": 2140000 }
+      ]
+    }
+  ]
+}

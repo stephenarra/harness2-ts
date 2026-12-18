@@ -1,0 +1,29 @@
+{"timestamp":"2026-02-11T13:45:04Z","service":"api-gateway","level":"info","message":"healthcheck ok path=/healthz latencyMs=3"}
+{"timestamp":"2026-02-11T13:46:18Z","service":"checkout-api","level":"info","message":"GET /api/checkout/cart status=200 durationMs=42 traceId=tr-1001"}
+{"timestamp":"2026-02-11T13:47:51Z","service":"checkout-api","level":"debug","message":"cart cache hit cartId=cart-8821 key=cart:v2:cart-8821"}
+{"timestamp":"2026-02-11T13:49:03Z","service":"postgres-primary","level":"info","message":"checkpoint complete write_lag_ms=7 active_connections=14 max_connections=200"}
+{"timestamp":"2026-02-11T13:50:22Z","service":"api-gateway","level":"info","message":"GET /api/catalog/items status=200 upstream=search-api durationMs=61"}
+{"timestamp":"2026-02-11T13:52:39Z","service":"checkout-api","level":"info","message":"POST /api/checkout/confirm status=200 durationMs=188 traceId=tr-1002"}
+{"timestamp":"2026-02-11T13:54:10Z","service":"payments-service","level":"info","message":"authorize payment status=approved provider=payments-worker durationMs=212"}
+{"timestamp":"2026-02-11T13:56:47Z","service":"redis-cache","level":"debug","message":"evicted 0 keys used_memory=1.9gb maxmemory=4gb"}
+{"timestamp":"2026-02-11T13:58:12Z","service":"checkout-api","level":"info","message":"deployment deploy-4210 complete commit=b7f3c2a config DB_POOL_MAX=4 DB_POOL_MIN_IDLE=1"}
+{"timestamp":"2026-02-11T13:59:30Z","service":"checkout-api","level":"warn","message":"connection pool warmed: db pool inUse=4 max=4 waiters=0"}
+{"timestamp":"2026-02-11T14:01:05Z","service":"checkout-api","level":"info","message":"POST /api/checkout/confirm status=200 durationMs=241 traceId=tr-1003"}
+{"timestamp":"2026-02-11T14:02:44Z","service":"api-gateway","level":"info","message":"healthcheck ok path=/healthz latencyMs=4"}
+{"timestamp":"2026-02-11T14:03:50Z","service":"checkout-api","level":"info","message":"POST /api/checkout/confirm status=200 durationMs=263 traceId=tr-1004"}
+{"timestamp":"2026-02-11T14:05:12Z","service":"checkout-api","level":"warn","message":"db pool waiting queue growing waiters=5 inUse=4 max=4 acquireTimeoutMs=1000"}
+{"timestamp":"2026-02-11T14:06:31Z","service":"checkout-api","level":"warn","message":"connection pool saturation detected utilization=1.00 queued=11"}
+{"timestamp":"2026-02-11T14:06:58Z","service":"checkout-api","level":"error","message":"failed to acquire database connection: context deadline exceeded after 1000ms (pool exhausted, inUse=4, max=4, waiting=13) traceId=tr-1005"}
+{"timestamp":"2026-02-11T14:07:02Z","service":"checkout-api","level":"error","message":"HTTP 503 handled POST /api/checkout/confirm reason=database_unavailable detail=dial tcp postgres-primary:5432: pool exhausted traceId=tr-1005"}
+{"timestamp":"2026-02-11T14:07:05Z","service":"checkout-api","level":"error","message":"HTTP 503 handled GET /api/checkout/cart reason=database_unavailable detail=failed to acquire connection from pool traceId=tr-1006"}
+{"timestamp":"2026-02-11T14:07:09Z","service":"api-gateway","level":"warn","message":"upstream checkout-api returned status=503 route=/api/checkout/confirm"}
+{"timestamp":"2026-02-11T14:07:14Z","service":"postgres-primary","level":"info","message":"connection stats active_connections=6 max_connections=200 remaining_slots=194 cpu_usage=0.22 healthy=true"}
+{"timestamp":"2026-02-11T14:07:40Z","service":"checkout-api","level":"error","message":"failed to acquire database connection: pool exhausted waiting=17 inUse=4 max=4 traceId=tr-1007"}
+{"timestamp":"2026-02-11T14:08:12Z","service":"api-gateway","level":"warn","message":"upstream checkout-api returned status=503 route=/api/checkout/cart"}
+{"timestamp":"2026-02-11T14:08:30Z","service":"checkout-api","level":"error","message":"failed to acquire database connection: pool exhausted waiting=19 inUse=4 max=4 traceId=tr-1009"}
+{"timestamp":"2026-02-11T14:08:55Z","service":"checkout-api","level":"fatal","message":"circuit breaker opened for database dependency postgres-primary: pool exhausted error rate 41%"}
+{"timestamp":"2026-02-11T14:09:20Z","service":"payments-service","level":"info","message":"authorize payment status=approved provider=payments-worker durationMs=198"}
+{"timestamp":"2026-02-11T14:10:02Z","service":"checkout-api","level":"error","message":"HTTP 503 handled POST /api/checkout/confirm reason=database_unavailable detail=pool exhausted inUse=4 max=4 traceId=tr-1008"}
+{"timestamp":"2026-02-11T14:12:33Z","service":"api-gateway","level":"info","message":"healthcheck ok path=/healthz latencyMs=5"}
+{"timestamp":"2026-02-11T14:15:47Z","service":"checkout-api","level":"warn","message":"db pool wait queue stable at saturation waiters=15 inUse=4 max=4"}
+{"timestamp":"2026-02-11T14:19:10Z","service":"redis-cache","level":"debug","message":"evicted 0 keys used_memory=2.0gb maxmemory=4gb"}

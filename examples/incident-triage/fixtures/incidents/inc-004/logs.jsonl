@@ -1,0 +1,26 @@
+{"timestamp":"2026-02-14T18:05:12Z","service":"auth-service","level":"info","message":"POST /v1/token/validate status=200 durationMs=8 sessionSource=redis traceId=tr-4001"}
+{"timestamp":"2026-02-14T18:07:30Z","service":"api-gateway","level":"info","message":"GET /api/account status=200 upstream=auth-service durationMs=13"}
+{"timestamp":"2026-02-14T18:09:54Z","service":"redis-sessions","level":"info","message":"used_memory=1.12gb maxmemory=2.00gb evicted_keys_total=1842 connected_clients=64"}
+{"timestamp":"2026-02-14T18:11:08Z","service":"auth-service","level":"debug","message":"token introspection cache hit rate=0.98 sessionKey=sess:v4:usr-88213"}
+{"timestamp":"2026-02-14T18:12:30Z","service":"auth-service","level":"info","message":"deployment deploy-4412 complete commit=e5a7b41 config TOKEN_DENYLIST_ENABLED=true TOKEN_DENYLIST_TTL_SECONDS=0"}
+{"timestamp":"2026-02-14T18:13:05Z","service":"auth-service","level":"debug","message":"writing denylist entry key=denylist:jti:9f2a1c ttl=-1 (no expiry configured)"}
+{"timestamp":"2026-02-14T18:15:44Z","service":"postgres-users","level":"info","message":"connection stats active_connections=12 max_connections=150 healthy=true"}
+{"timestamp":"2026-02-14T18:17:20Z","service":"auth-service","level":"info","message":"POST /v1/logout status=204 durationMs=14 denylistWrite=ok"}
+{"timestamp":"2026-02-14T18:19:38Z","service":"api-gateway","level":"info","message":"GET /api/account status=200 upstream=auth-service durationMs=15"}
+{"timestamp":"2026-02-14T18:21:02Z","service":"redis-sessions","level":"warn","message":"used_memory=1.84gb maxmemory=2.00gb keyspace denylist:* keys=742000 memory=1.1gb"}
+{"timestamp":"2026-02-14T18:22:17Z","service":"auth-service","level":"warn","message":"session cache hit rate dropping to 0.91 as redis memory approaches maxmemory"}
+{"timestamp":"2026-02-14T18:23:01Z","service":"redis-sessions","level":"warn","message":"maxmemory reached (2.00gb/2.00gb); evicting 214 keys under allkeys-lru policy evicted_keys_total=64210"}
+{"timestamp":"2026-02-14T18:23:04Z","service":"auth-service","level":"warn","message":"session lookup miss for token fingerprint=tf-8821; redis key was evicted (evicted_keys_delta=52/s)"}
+{"timestamp":"2026-02-14T18:23:07Z","service":"auth-service","level":"error","message":"token validation failed: session not found in redis; returning HTTP 401 traceId=tr-4002"}
+{"timestamp":"2026-02-14T18:23:12Z","service":"auth-service","level":"error","message":"token validation failed: session not found in redis; returning HTTP 401 traceId=tr-4003"}
+{"timestamp":"2026-02-14T18:23:30Z","service":"api-gateway","level":"warn","message":"upstream auth-service returned status=401 route=/api/account errorRate=29%"}
+{"timestamp":"2026-02-14T18:23:48Z","service":"auth-service","level":"warn","message":"login burst detected: re-authentication requests 6.4x baseline; new session keys amplify redis pressure"}
+{"timestamp":"2026-02-14T18:24:10Z","service":"redis-sessions","level":"warn","message":"eviction storm ongoing evicted_keys_per_sec=236; largest keyspace denylist:* (1.8M keys, no ttl) policy=allkeys-lru"}
+{"timestamp":"2026-02-14T18:25:02Z","service":"auth-service","level":"error","message":"token validation failed: session not found in redis; returning HTTP 401 traceId=tr-4004"}
+{"timestamp":"2026-02-14T18:26:19Z","service":"auth-service","level":"debug","message":"denylist entry key=denylist:jti:1c77e0 written with ttl=-1"}
+{"timestamp":"2026-02-14T18:28:40Z","service":"auth-service","level":"error","message":"HTTP 401 rate 34% across /v1/token/validate; session cache hit rate 0.46"}
+{"timestamp":"2026-02-14T18:30:05Z","service":"redis-sessions","level":"fatal","message":"redis memory saturated: evicted 18620 session keys in 60s; denylist:* keyspace unbounded due to TTL -1"}
+{"timestamp":"2026-02-14T18:33:27Z","service":"auth-service","level":"warn","message":"auth retry storm: 412 logins/s from clients following 401 responses"}
+{"timestamp":"2026-02-14T18:36:44Z","service":"postgres-users","level":"info","message":"connection stats active_connections=27 max_connections=150 healthy=true"}
+{"timestamp":"2026-02-14T18:39:10Z","service":"api-gateway","level":"warn","message":"upstream auth-service returned status=401 route=/api/checkout errorRate=31%"}
+{"timestamp":"2026-02-14T18:43:12Z","service":"redis-sessions","level":"warn","message":"used_memory=2.00gb maxmemory=2.00gb evicted_keys_per_sec=228 keyspace denylist:* keys=2140000"}

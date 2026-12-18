@@ -1,0 +1,42 @@
+{
+  "incidentId": "inc-005",
+  "generatedAt": "2026-02-15T06:50:00Z",
+  "services": {
+    "inventory-sync": {
+      "owner": "inventory-platform",
+      "tier": "high",
+      "description": "Background synchronizer applying warehouse inventory feeds to the commerce ledger.",
+      "dependencies": ["postgres-inventory", "kafka-events", "warehouse-api"]
+    },
+    "postgres-inventory": {
+      "owner": "database-sre",
+      "tier": "critical",
+      "description": "Postgres cluster storing inventory stock and ledger records.",
+      "dependencies": []
+    },
+    "kafka-events": {
+      "owner": "platform-streaming",
+      "tier": "high",
+      "description": "Event bus carrying inventory feed batches and sync status events.",
+      "dependencies": []
+    },
+    "warehouse-api": {
+      "owner": "warehouse-integration",
+      "tier": "high",
+      "description": "Internal API exposing warehouse stock feed snapshots.",
+      "dependencies": []
+    },
+    "order-service": {
+      "owner": "orders-platform",
+      "tier": "critical",
+      "description": "Order management API consuming inventory availability and sync status.",
+      "dependencies": ["postgres-primary", "inventory-sync"]
+    },
+    "postgres-primary": {
+      "owner": "database-sre",
+      "tier": "critical",
+      "description": "Primary Postgres cluster for order records.",
+      "dependencies": []
+    }
+  }
+}

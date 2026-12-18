@@ -1,0 +1,35 @@
+{
+  "incidentId": "inc-003",
+  "deployments": [
+    {
+      "id": "deploy-3294",
+      "service": "storefront-api",
+      "timestamp": "2026-02-13T19:15:22Z",
+      "commit": "4c2ab18",
+      "author": "sara.olsen",
+      "environment": "production",
+      "summary": "Add category breadcrumb labels to search results.",
+      "configDiff": "- BREADCRUMB_MODE: \"flat\"\n+ BREADCRUMB_MODE: \"hierarchy\""
+    },
+    {
+      "id": "deploy-3301",
+      "service": "search-api",
+      "timestamp": "2026-02-13T21:38:45Z",
+      "commit": "c91d0fe",
+      "author": "liam.park",
+      "environment": "production",
+      "summary": "Enable category facet aggregation on category_path.raw without adding a composite index.",
+      "configDiff": "- SEARCH_QUERY_PLAN: \"use_sku_index\"\n+ SEARCH_QUERY_PLAN: \"auto\"\n- SEARCH_BACKEND_QUERY_HINT: \"products_sku_idx\"\n+ SEARCH_BACKEND_QUERY_HINT: \"none\"\n- AGGREGATION_FIELD_ALLOWLIST: \"[\\\"brand\\\",\\\"price\\\"]\"\n+ AGGREGATION_FIELD_ALLOWLIST: \"[\\\"brand\\\",\\\"price\\\",\\\"category_path.raw\\\"]\"\n- QUERY_TIMEOUT_MS: \"1500\"\n+ QUERY_TIMEOUT_MS: \"8000\""
+    },
+    {
+      "id": "deploy-3302",
+      "service": "search-api",
+      "timestamp": "2026-02-13T21:56:10Z",
+      "commit": "c91d0fe",
+      "author": "liam.park",
+      "environment": "production",
+      "summary": "Automated restart of crash-looping search-api pod after OOMKilled events.",
+      "configDiff": "- restartPolicy: \"none\"\n+ restartPolicy: \"rolling\""
+    }
+  ]
+}

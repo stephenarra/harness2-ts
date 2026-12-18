@@ -1,0 +1,45 @@
+{
+  "incidentId": "inc-002",
+  "deployments": [
+    {
+      "id": "deploy-9097",
+      "service": "payments-worker",
+      "timestamp": "2026-02-12T08:41:15Z",
+      "commit": "a81f4d2",
+      "author": "noah.kim",
+      "environment": "production",
+      "summary": "Add connect timeout metrics to the payments worker.",
+      "configDiff": "- WORKER_LOG_LEVEL: \"info\"\n+ WORKER_LOG_LEVEL: \"debug\""
+    },
+    {
+      "id": "deploy-9098",
+      "service": "payments-worker",
+      "timestamp": "2026-02-12T09:04:10Z",
+      "commit": "d4e8a10",
+      "author": "priya.nair",
+      "environment": "production",
+      "summary": "Pin gateway client to the 2024 CA bundle for compliance.",
+      "configDiff": "- GATEWAY_TLS_VERIFY: \"system\"\n+ GATEWAY_TLS_VERIFY: \"pinned\"\n+ GATEWAY_CA_BUNDLE: \"gateway-ca-2024.pem\""
+    },
+    {
+      "id": "deploy-9102",
+      "service": "payments-gateway",
+      "timestamp": "2026-02-12T09:11:30Z",
+      "commit": "vendor-tls-2026-02",
+      "author": "gateway-vendor",
+      "environment": "upstream",
+      "summary": "Upstream gateway TLS certificate rotation with new 2026 issuing CA and TLS 1.3 minimum.",
+      "configDiff": "- tls.cert_serial: \"4a:91:0c\"\n+ tls.cert_serial: \"9f:2e:71\"\n- tls.ca_issuer: \"Gateway CA 2024\"\n+ tls.ca_issuer: \"Gateway CA 2026\"\n- tls.min_version: \"TLSv1.2\"\n+ tls.min_version: \"TLSv1.3\""
+    },
+    {
+      "id": "deploy-9103",
+      "service": "checkout-api",
+      "timestamp": "2026-02-12T09:28:50Z",
+      "commit": "77bd0aa",
+      "author": "maya.chen",
+      "environment": "production",
+      "summary": "Raise payment timeout alert threshold temporarily (no functional change).",
+      "configDiff": "- PAYMENT_ALERT_TIMEOUT_MS: \"5000\"\n+ PAYMENT_ALERT_TIMEOUT_MS: \"12000\""
+    }
+  ]
+}

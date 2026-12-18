@@ -1,0 +1,26 @@
+{"timestamp":"2026-02-15T06:05:18Z","service":"inventory-sync","level":"info","message":"worker pool ready concurrency=4 batchSize=100 syncLagSeconds=12"}
+{"timestamp":"2026-02-15T06:08:42Z","service":"inventory-sync","level":"info","message":"batch b-7690 applied records=100 durationMs=412 deadlocks=0"}
+{"timestamp":"2026-02-15T06:12:04Z","service":"kafka-events","level":"info","message":"consumer group inventory-sync stable partitions=12 lag=6"}
+{"timestamp":"2026-02-15T06:14:30Z","service":"postgres-inventory","level":"info","message":"checkpoint complete write_lag_ms=4 active_connections=22 max_connections=200"}
+{"timestamp":"2026-02-15T06:16:55Z","service":"inventory-sync","level":"info","message":"batch b-7694 applied records=100 durationMs=398 deadlocks=0"}
+{"timestamp":"2026-02-15T06:18:20Z","service":"inventory-sync","level":"info","message":"deployment deploy-5503 complete commit=f2c6d09 config SYNC_BATCH_SIZE=1000 SYNC_CONCURRENCY=16 SYNC_DEADLOCK_RETRIES=2"}
+{"timestamp":"2026-02-15T06:21:10Z","service":"order-service","level":"info","message":"GET /api/orders/ord-5521 status=200 inventorySyncLagSeconds=18"}
+{"timestamp":"2026-02-15T06:24:05Z","service":"inventory-sync","level":"info","message":"batch b-7702 applied records=1000 durationMs=520 deadlocks=0"}
+{"timestamp":"2026-02-15T06:26:40Z","service":"warehouse-api","level":"info","message":"feed poll complete records=4820 latencyMs=182 status=200"}
+{"timestamp":"2026-02-15T06:28:12Z","service":"inventory-sync","level":"warn","message":"batch duration rising p95=1180ms activeWorkers=16 batchSize=1000 lockContention=low"}
+{"timestamp":"2026-02-15T06:30:44Z","service":"inventory-sync","level":"warn","message":"lock contention detected: 6 workers updating overlapping inventory_ledger sku ranges"}
+{"timestamp":"2026-02-15T06:30:58Z","service":"inventory-sync","level":"warn","message":"batch b-8842 waiting on lock transaction 991204 relation=inventory_ledger"}
+{"timestamp":"2026-02-15T06:31:01Z","service":"inventory-sync","level":"error","message":"deadlock detected while applying inventory batch batchId=b-7731: process 4412 waits for ShareLock on transaction 991205 blocked by process 4419"}
+{"timestamp":"2026-02-15T06:31:02Z","service":"postgres-inventory","level":"error","message":"deadlock detected: process 4412 waits for ShareLock on transaction 991205; blocked by process 4419. process 4419 waits for ShareLock on transaction 991204; blocked by process 4412"}
+{"timestamp":"2026-02-15T06:31:04Z","service":"inventory-sync","level":"error","message":"batch b-7731 failed after retries: deadlock detected (attempt 2/2)"}
+{"timestamp":"2026-02-15T06:31:08Z","service":"inventory-sync","level":"warn","message":"deadlock retry storm: 37 batches in last 10s concurrency=16 batchSize=1000"}
+{"timestamp":"2026-02-15T06:31:15Z","service":"inventory-sync","level":"error","message":"batch b-7732 failed after retries: deadlock detected (attempt 2/2)"}
+{"timestamp":"2026-02-15T06:31:40Z","service":"postgres-inventory","level":"warn","message":"lock wait queue depth=142 p95 lock_wait_ms=2080; connections healthy"}
+{"timestamp":"2026-02-15T06:32:02Z","service":"order-service","level":"warn","message":"inventory sync lag exceeded threshold: inventorySyncLagSeconds=188"}
+{"timestamp":"2026-02-15T06:32:35Z","service":"inventory-sync","level":"fatal","message":"sync worker pool degraded: 47 failed batches, deadlock rate 21/min, lagSeconds=410"}
+{"timestamp":"2026-02-15T06:33:20Z","service":"kafka-events","level":"info","message":"consumer group inventory-sync lag=18400 partitions=12"}
+{"timestamp":"2026-02-15T06:35:48Z","service":"inventory-sync","level":"error","message":"deadlock detected while applying inventory batch batchId=b-7748: process 4477 waits for ShareLock on transaction 991342 blocked by process 4480"}
+{"timestamp":"2026-02-15T06:38:10Z","service":"warehouse-api","level":"info","message":"feed poll complete records=5100 latencyMs=196 status=200"}
+{"timestamp":"2026-02-15T06:41:30Z","service":"inventory-sync","level":"warn","message":"batch duration p95=5400ms activeWorkers=16 batchSize=1000 deadlockRate=18/min"}
+{"timestamp":"2026-02-15T06:45:55Z","service":"order-service","level":"warn","message":"inventory sync lag exceeded threshold: inventorySyncLagSeconds=612"}
+{"timestamp":"2026-02-15T06:49:12Z","service":"postgres-inventory","level":"warn","message":"lock wait queue depth=118 p95 lock_wait_ms=1940; deadlocks continue at 16/min"}

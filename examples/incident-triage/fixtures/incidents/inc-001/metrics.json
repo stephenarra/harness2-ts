@@ -1,0 +1,125 @@
+{
+  "incidentId": "inc-001",
+  "window": {
+    "start": "2026-02-11T13:45:00Z",
+    "end": "2026-02-11T14:20:00Z"
+  },
+  "series": [
+    {
+      "service": "checkout-api",
+      "metric": "http_503_rate",
+      "unit": "ratio",
+      "description": "Share of checkout-api responses returning HTTP 503.",
+      "points": [
+        { "timestamp": "2026-02-11T13:45:00Z", "value": 0.003 },
+        { "timestamp": "2026-02-11T13:50:00Z", "value": 0.002 },
+        { "timestamp": "2026-02-11T13:55:00Z", "value": 0.004 },
+        { "timestamp": "2026-02-11T13:58:00Z", "value": 0.003 },
+        { "timestamp": "2026-02-11T14:00:00Z", "value": 0.005 },
+        { "timestamp": "2026-02-11T14:03:00Z", "value": 0.004 },
+        { "timestamp": "2026-02-11T14:06:00Z", "value": 0.006 },
+        { "timestamp": "2026-02-11T14:07:00Z", "value": 0.32 },
+        { "timestamp": "2026-02-11T14:09:00Z", "value": 0.48 },
+        { "timestamp": "2026-02-11T14:12:00Z", "value": 0.44 },
+        { "timestamp": "2026-02-11T14:15:00Z", "value": 0.39 },
+        { "timestamp": "2026-02-11T14:20:00Z", "value": 0.31 }
+      ]
+    },
+    {
+      "service": "checkout-api",
+      "metric": "db_pool_max_connections",
+      "unit": "connections",
+      "description": "Configured maximum size of the checkout-api Postgres connection pool.",
+      "points": [
+        { "timestamp": "2026-02-11T13:45:00Z", "value": 20 },
+        { "timestamp": "2026-02-11T13:50:00Z", "value": 20 },
+        { "timestamp": "2026-02-11T13:55:00Z", "value": 20 },
+        { "timestamp": "2026-02-11T13:58:00Z", "value": 20 },
+        { "timestamp": "2026-02-11T14:00:00Z", "value": 4 },
+        { "timestamp": "2026-02-11T14:05:00Z", "value": 4 },
+        { "timestamp": "2026-02-11T14:07:00Z", "value": 4 },
+        { "timestamp": "2026-02-11T14:12:00Z", "value": 4 },
+        { "timestamp": "2026-02-11T14:20:00Z", "value": 4 }
+      ]
+    },
+    {
+      "service": "checkout-api",
+      "metric": "db_pool_queued_requests",
+      "unit": "requests",
+      "description": "Requests waiting for a database connection from the checkout-api pool.",
+      "points": [
+        { "timestamp": "2026-02-11T13:45:00Z", "value": 0 },
+        { "timestamp": "2026-02-11T13:55:00Z", "value": 0 },
+        { "timestamp": "2026-02-11T14:00:00Z", "value": 1 },
+        { "timestamp": "2026-02-11T14:03:00Z", "value": 2 },
+        { "timestamp": "2026-02-11T14:06:00Z", "value": 11 },
+        { "timestamp": "2026-02-11T14:07:00Z", "value": 14 },
+        { "timestamp": "2026-02-11T14:09:00Z", "value": 23 },
+        { "timestamp": "2026-02-11T14:12:00Z", "value": 19 },
+        { "timestamp": "2026-02-11T14:15:00Z", "value": 16 },
+        { "timestamp": "2026-02-11T14:20:00Z", "value": 12 }
+      ]
+    },
+    {
+      "service": "checkout-api",
+      "metric": "db_pool_wait_ms_p95",
+      "unit": "milliseconds",
+      "description": "95th percentile time spent waiting to acquire a database connection.",
+      "points": [
+        { "timestamp": "2026-02-11T13:45:00Z", "value": 3 },
+        { "timestamp": "2026-02-11T13:55:00Z", "value": 5 },
+        { "timestamp": "2026-02-11T14:00:00Z", "value": 6 },
+        { "timestamp": "2026-02-11T14:03:00Z", "value": 9 },
+        { "timestamp": "2026-02-11T14:06:00Z", "value": 118 },
+        { "timestamp": "2026-02-11T14:07:00Z", "value": 1890 },
+        { "timestamp": "2026-02-11T14:09:00Z", "value": 2340 },
+        { "timestamp": "2026-02-11T14:12:00Z", "value": 2210 },
+        { "timestamp": "2026-02-11T14:15:00Z", "value": 2030 },
+        { "timestamp": "2026-02-11T14:20:00Z", "value": 1760 }
+      ]
+    },
+    {
+      "service": "checkout-api",
+      "metric": "request_latency_ms_p95",
+      "unit": "milliseconds",
+      "description": "95th percentile checkout-api request latency.",
+      "points": [
+        { "timestamp": "2026-02-11T13:45:00Z", "value": 118 },
+        { "timestamp": "2026-02-11T13:55:00Z", "value": 121 },
+        { "timestamp": "2026-02-11T14:00:00Z", "value": 129 },
+        { "timestamp": "2026-02-11T14:03:00Z", "value": 138 },
+        { "timestamp": "2026-02-11T14:06:00Z", "value": 412 },
+        { "timestamp": "2026-02-11T14:07:00Z", "value": 2480 },
+        { "timestamp": "2026-02-11T14:09:00Z", "value": 2890 },
+        { "timestamp": "2026-02-11T14:12:00Z", "value": 2710 },
+        { "timestamp": "2026-02-11T14:15:00Z", "value": 2490 },
+        { "timestamp": "2026-02-11T14:20:00Z", "value": 2210 }
+      ]
+    },
+    {
+      "service": "api-gateway",
+      "metric": "upstream_error_rate",
+      "unit": "ratio",
+      "description": "Share of api-gateway upstream calls failing with 5xx to checkout-api.",
+      "points": [
+        { "timestamp": "2026-02-11T13:55:00Z", "value": 0.004 },
+        { "timestamp": "2026-02-11T14:06:00Z", "value": 0.007 },
+        { "timestamp": "2026-02-11T14:07:00Z", "value": 0.29 },
+        { "timestamp": "2026-02-11T14:12:00Z", "value": 0.42 },
+        { "timestamp": "2026-02-11T14:20:00Z", "value": 0.3 }
+      ]
+    },
+    {
+      "service": "payments-service",
+      "metric": "request_latency_ms_p95",
+      "unit": "milliseconds",
+      "description": "95th percentile payments-service request latency (control series).",
+      "points": [
+        { "timestamp": "2026-02-11T13:45:00Z", "value": 205 },
+        { "timestamp": "2026-02-11T14:00:00Z", "value": 212 },
+        { "timestamp": "2026-02-11T14:07:00Z", "value": 209 },
+        { "timestamp": "2026-02-11T14:20:00Z", "value": 214 }
+      ]
+    }
+  ]
+}

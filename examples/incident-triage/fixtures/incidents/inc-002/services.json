@@ -1,0 +1,48 @@
+{
+  "incidentId": "inc-002",
+  "generatedAt": "2026-02-12T09:35:00Z",
+  "services": {
+    "api-gateway": {
+      "owner": "platform-edge",
+      "tier": "critical",
+      "description": "Public HTTP edge and request routing layer.",
+      "dependencies": ["checkout-api", "auth-service"]
+    },
+    "checkout-api": {
+      "owner": "checkout-platform",
+      "tier": "critical",
+      "description": "Cart validation, order creation, and checkout orchestration.",
+      "dependencies": ["payments-service", "inventory-service", "postgres-primary"]
+    },
+    "payments-service": {
+      "owner": "payments-platform",
+      "tier": "critical",
+      "description": "Payment authorization API fronting asynchronous payment jobs.",
+      "dependencies": ["payments-worker", "postgres-primary"]
+    },
+    "payments-worker": {
+      "owner": "payments-platform",
+      "tier": "critical",
+      "description": "Asynchronous payment job worker calling the upstream payments-gateway.",
+      "dependencies": ["payments-gateway", "kafka-events", "postgres-primary"]
+    },
+    "payments-gateway": {
+      "owner": "external-gateway-vendor",
+      "tier": "critical",
+      "description": "Third-party payment gateway accessed over mutually authenticated TLS.",
+      "dependencies": []
+    },
+    "kafka-events": {
+      "owner": "platform-streaming",
+      "tier": "high",
+      "description": "Event bus carrying payment job requests and results.",
+      "dependencies": []
+    },
+    "postgres-primary": {
+      "owner": "database-sre",
+      "tier": "critical",
+      "description": "Primary Postgres cluster for checkout and payments.",
+      "dependencies": []
+    }
+  }
+}

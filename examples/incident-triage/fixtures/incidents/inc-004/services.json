@@ -1,0 +1,66 @@
+{
+  "incidentId": "inc-004",
+  "generatedAt": "2026-02-14T18:45:00Z",
+  "services": {
+    "api-gateway": {
+      "owner": "platform-edge",
+      "tier": "critical",
+      "description": "Public HTTP edge and request routing layer.",
+      "dependencies": ["auth-service", "checkout-api", "storefront-api"]
+    },
+    "auth-service": {
+      "owner": "identity-platform",
+      "tier": "critical",
+      "description": "Authentication, session validation, and token revocation service.",
+      "dependencies": ["redis-sessions", "postgres-users"]
+    },
+    "redis-sessions": {
+      "owner": "platform-cache",
+      "tier": "critical",
+      "description": "Redis cluster storing user sessions and token denylist keys.",
+      "dependencies": []
+    },
+    "postgres-users": {
+      "owner": "database-sre",
+      "tier": "critical",
+      "description": "Postgres cluster storing user and identity records.",
+      "dependencies": []
+    },
+    "checkout-api": {
+      "owner": "checkout-platform",
+      "tier": "critical",
+      "description": "Checkout orchestration API requiring authenticated sessions.",
+      "dependencies": ["auth-service", "postgres-primary"]
+    },
+    "storefront-api": {
+      "owner": "storefront-web",
+      "tier": "critical",
+      "description": "Server-rendered storefront API requiring authenticated sessions.",
+      "dependencies": ["auth-service", "search-api"]
+    },
+    "search-api": {
+      "owner": "discovery-platform",
+      "tier": "critical",
+      "description": "Product search and catalog query service.",
+      "dependencies": ["elasticsearch-primary", "redis-cache"]
+    },
+    "postgres-primary": {
+      "owner": "database-sre",
+      "tier": "critical",
+      "description": "Primary Postgres cluster for checkout.",
+      "dependencies": []
+    },
+    "elasticsearch-primary": {
+      "owner": "search-infrastructure",
+      "tier": "critical",
+      "description": "Managed Elasticsearch cluster backing catalog search.",
+      "dependencies": []
+    },
+    "redis-cache": {
+      "owner": "platform-cache",
+      "tier": "high",
+      "description": "Shared Redis cluster for catalog caching.",
+      "dependencies": []
+    }
+  }
+}

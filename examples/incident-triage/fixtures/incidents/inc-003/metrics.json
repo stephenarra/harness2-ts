@@ -1,0 +1,106 @@
+{
+  "incidentId": "inc-003",
+  "window": {
+    "start": "2026-02-13T21:30:00Z",
+    "end": "2026-02-13T22:05:00Z"
+  },
+  "series": [
+    {
+      "service": "search-api",
+      "metric": "search_latency_ms_p95",
+      "unit": "milliseconds",
+      "description": "95th percentile search-api query latency.",
+      "points": [
+        { "timestamp": "2026-02-13T21:30:00Z","value": 82 },
+        { "timestamp": "2026-02-13T21:35:00Z", "value": 86 },
+        { "timestamp": "2026-02-13T21:40:00Z", "value": 118 },
+        { "timestamp": "2026-02-13T21:43:00Z", "value": 410 },
+        { "timestamp": "2026-02-13T21:45:00Z", "value": 2180 },
+        { "timestamp": "2026-02-13T21:47:00Z", "value": 6420 },
+        { "timestamp": "2026-02-13T21:50:00Z", "value": 5890 },
+        { "timestamp": "2026-02-13T21:53:00Z", "value": 6120 },
+        { "timestamp": "2026-02-13T21:58:00Z", "value": 5440 },
+        { "timestamp": "2026-02-13T22:05:00Z", "value": 5210 }
+      ]
+    },
+    {
+      "service": "search-api",
+      "metric": "memory_rss_mb",
+      "unit": "MiB",
+      "description": "Resident memory of search-api containers; container limit is 2048 MiB.",
+      "points": [
+        { "timestamp": "2026-02-13T21:30:00Z", "value": 512 },
+        { "timestamp": "2026-02-13T21:35:00Z", "value": 505 },
+        { "timestamp": "2026-02-13T21:38:00Z", "value": 548 },
+        { "timestamp": "2026-02-13T21:40:00Z", "value": 690 },
+        { "timestamp": "2026-02-13T21:43:00Z", "value": 940 },
+        { "timestamp": "2026-02-13T21:45:00Z", "value": 1220 },
+        { "timestamp": "2026-02-13T21:47:00Z", "value": 1580 },
+        { "timestamp": "2026-02-13T21:49:00Z", "value": 1870 },
+        { "timestamp": "2026-02-13T21:51:00Z", "value": 2048 },
+        { "timestamp": "2026-02-13T21:52:00Z", "value": 176 },
+        { "timestamp": "2026-02-13T21:56:00Z", "value": 520 },
+        { "timestamp": "2026-02-13T22:00:00Z", "value": 980 },
+        { "timestamp": "2026-02-13T22:05:00Z", "value": 1420 }
+      ]
+    },
+    {
+      "service": "search-api",
+      "metric": "heap_used_ratio",
+      "unit": "ratio",
+      "description": "Share of the search-api Node.js heap limit currently in use.",
+      "points": [
+        { "timestamp": "2026-02-13T21:30:00Z", "value": 0.25 },
+        { "timestamp": "2026-02-13T21:35:00Z", "value": 0.24 },
+        { "timestamp": "2026-02-13T21:40:00Z", "value": 0.34 },
+        { "timestamp": "2026-02-13T21:43:00Z", "value": 0.46 },
+        { "timestamp": "2026-02-13T21:45:00Z", "value": 0.6 },
+        { "timestamp": "2026-02-13T21:47:00Z", "value": 0.77 },
+        { "timestamp": "2026-02-13T21:49:00Z", "value": 0.91 },
+        { "timestamp": "2026-02-13T21:51:00Z", "value": 0.99 },
+        { "timestamp": "2026-02-13T21:52:00Z", "value": 0.09 },
+        { "timestamp": "2026-02-13T22:00:00Z", "value": 0.48 },
+        { "timestamp": "2026-02-13T22:05:00Z", "value": 0.69 }
+      ]
+    },
+    {
+      "service": "search-api",
+      "metric": "container_oom_kills_total",
+      "unit": "count",
+      "description": "Cumulative OOMKilled container restarts for search-api.",
+      "points": [
+        { "timestamp": "2026-02-13T21:30:00Z", "value": 0 },
+        { "timestamp": "2026-02-13T21:47:00Z", "value": 0 },
+        { "timestamp": "2026-02-13T21:50:00Z", "value": 1 },
+        { "timestamp": "2026-02-13T21:54:00Z", "value": 2 },
+        { "timestamp": "2026-02-13T22:05:00Z", "value": 2 }
+      ]
+    },
+    {
+      "service": "search-api",
+      "metric": "http_500_rate",
+      "unit": "ratio",
+      "description": "Share of search-api responses returning HTTP 500.",
+      "points": [
+        { "timestamp": "2026-02-13T21:30:00Z", "value": 0.001 },
+        { "timestamp": "2026-02-13T21:43:00Z", "value": 0.002 },
+        { "timestamp": "2026-02-13T21:45:00Z", "value": 0.011 },
+        { "timestamp": "2026-02-13T21:47:00Z", "value": 0.24 },
+        { "timestamp": "2026-02-13T21:50:00Z", "value": 0.31 },
+        { "timestamp": "2026-02-13T21:58:00Z", "value": 0.27 },
+        { "timestamp": "2026-02-13T22:05:00Z", "value": 0.22 }
+      ]
+    },
+    {
+      "service": "elasticsearch-primary",
+      "metric": "jvm_heap_used_ratio",
+      "unit": "ratio",
+      "description": "Elasticsearch cluster JVM heap utilization (control series).",
+      "points": [
+        { "timestamp": "2026-02-13T21:30:00Z", "value": 0.39 },
+        { "timestamp": "2026-02-13T21:47:00Z", "value": 0.42 },
+        { "timestamp": "2026-02-13T22:05:00Z", "value": 0.44 }
+      ]
+    }
+  ]
+}

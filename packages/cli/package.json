@@ -1,0 +1,36 @@
+{
+  "name": "@harness2-ts/cli",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Command-line interface for harness2-ts demos and filesystem store inspection.",
+  "bin": {
+    "harness2-ts": "./dist/cli.js"
+  },
+  "main": "./dist/cli.js",
+  "module": "./dist/cli.js",
+  "types": "./dist/cli.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/cli.d.ts",
+      "import": "./dist/cli.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@harness2-ts/core": "workspace:*",
+    "@harness2-ts/store-fs": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

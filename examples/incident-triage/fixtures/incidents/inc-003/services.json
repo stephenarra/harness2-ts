@@ -1,0 +1,84 @@
+{
+  "incidentId": "inc-003",
+  "generatedAt": "2026-02-13T22:05:00Z",
+  "services": {
+    "api-gateway": {
+      "owner": "platform-edge",
+      "tier": "critical",
+      "description": "Public HTTP edge and request routing layer.",
+      "dependencies": ["storefront-api", "checkout-api", "auth-service"]
+    },
+    "storefront-api": {
+      "owner": "storefront-web",
+      "tier": "critical",
+      "description": "Server-rendered storefront and catalog browsing API.",
+      "dependencies": ["search-api", "checkout-api", "auth-service"]
+    },
+    "search-api": {
+      "owner": "discovery-platform",
+      "tier": "critical",
+      "description": "Product search, facet aggregation, and catalog query service.",
+      "dependencies": ["elasticsearch-primary", "redis-cache"]
+    },
+    "elasticsearch-primary": {
+      "owner": "search-infrastructure",
+      "tier": "critical",
+      "description": "Managed Elasticsearch cluster backing catalog search queries.",
+      "dependencies": []
+    },
+    "redis-cache": {
+      "owner": "platform-cache",
+      "tier": "high",
+      "description": "Shared Redis cluster for search result and session caching.",
+      "dependencies": []
+    },
+    "checkout-api": {
+      "owner": "checkout-platform",
+      "tier": "critical",
+      "description": "Checkout orchestration API.",
+      "dependencies": ["postgres-primary", "payments-service"]
+    },
+    "auth-service": {
+      "owner": "identity-platform",
+      "tier": "critical",
+      "description": "Authentication and session service.",
+      "dependencies": ["redis-sessions", "postgres-users"]
+    },
+    "postgres-primary": {
+      "owner": "database-sre",
+      "tier": "critical",
+      "description": "Primary Postgres cluster for checkout.",
+      "dependencies": []
+    },
+    "payments-service": {
+      "owner": "payments-platform",
+      "tier": "critical",
+      "description": "Payment authorization API.",
+      "dependencies": ["payments-worker"]
+    },
+    "payments-worker": {
+      "owner": "payments-platform",
+      "tier": "critical",
+      "description": "Asynchronous payment job worker.",
+      "dependencies": ["payments-gateway"]
+    },
+    "payments-gateway": {
+      "owner": "external-gateway-vendor",
+      "tier": "critical",
+      "description": "Third-party payment gateway.",
+      "dependencies": []
+    },
+    "redis-sessions": {
+      "owner": "platform-cache",
+      "tier": "critical",
+      "description": "Redis cluster holding session and denylist data.",
+      "dependencies": []
+    },
+    "postgres-users": {
+      "owner": "database-sre",
+      "tier": "critical",
+      "description": "Postgres cluster for user and identity records.",
+      "dependencies": []
+    }
+  }
+}

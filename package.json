@@ -1,0 +1,23 @@
+{
+  "name": "harness2-ts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Harness optimization engine: propose, probe, compose, and reflect.",
+  "scripts": {
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "typecheck": "pnpm -r typecheck",
+    "demo": "pnpm --filter @harness2-ts/core demo"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsup": "^8.3.5",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

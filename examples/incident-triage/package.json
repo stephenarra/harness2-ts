@@ -1,0 +1,26 @@
+{
+  "name": "incident-triage",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Reference incident-triage example for harness2-ts with real read-only fixture tools and deterministic/live optimization modes.",
+  "scripts": {
+    "optimize": "tsx src/optimize.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "build": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@harness2-ts/adapter-ai-sdk": "workspace:*",
+    "@harness2-ts/core": "workspace:*",
+    "@harness2-ts/store-fs": "workspace:*",
+    "ai": "^6.0.350",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

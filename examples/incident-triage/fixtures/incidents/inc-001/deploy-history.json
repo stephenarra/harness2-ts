@@ -1,0 +1,35 @@
+{
+  "incidentId": "inc-001",
+  "deployments": [
+    {
+      "id": "deploy-4206",
+      "service": "search-api",
+      "timestamp": "2026-02-10T16:22:40Z",
+      "commit": "91ac2e4",
+      "author": "liam.park",
+      "environment": "production",
+      "summary": "Refresh search relevance weights; no schema changes.",
+      "configDiff": "- RELEVANCE_BOOST_VERSION: \"12\"\n+ RELEVANCE_BOOST_VERSION: \"13\""
+    },
+    {
+      "id": "deploy-4210",
+      "service": "checkout-api",
+      "timestamp": "2026-02-11T13:58:12Z",
+      "commit": "b7f3c2a",
+      "author": "maya.chen",
+      "environment": "production",
+      "summary": "Tune checkout-api database pool settings for lower memory footprint.",
+      "configDiff": "- DB_POOL_MAX: \"20\"\n+ DB_POOL_MAX: \"4\"\n- DB_POOL_MIN_IDLE: \"5\"\n+ DB_POOL_MIN_IDLE: \"1\"\n- DB_POOL_ACQUIRE_TIMEOUT_MS: \"5000\"\n+ DB_POOL_ACQUIRE_TIMEOUT_MS: \"1000\""
+    },
+    {
+      "id": "deploy-4211",
+      "service": "payments-service",
+      "timestamp": "2026-02-11T14:16:05Z",
+      "commit": "3de9f77",
+      "author": "priya.nair",
+      "environment": "production",
+      "summary": "Bump payments-service logging verbosity only.",
+      "configDiff": "- LOG_LEVEL: \"info\"\n+ LOG_LEVEL: \"debug\""
+    }
+  ]
+}

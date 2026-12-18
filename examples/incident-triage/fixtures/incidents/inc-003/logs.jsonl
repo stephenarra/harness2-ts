@@ -1,0 +1,26 @@
+{"timestamp":"2026-02-13T21:30:05Z","service":"search-api","level":"info","message":"GET /api/search?q=running+shoes status=200 durationMs=72 hits=184 traceId=tr-3001"}
+{"timestamp":"2026-02-13T21:32:18Z","service":"storefront-api","level":"info","message":"GET /api/catalog/search status=200 upstream=search-api durationMs=88"}
+{"timestamp":"2026-02-13T21:34:40Z","service":"elasticsearch-primary","level":"info","message":"cluster health green nodes=6 active_shards=24 jvm_heap_used=41%"}
+{"timestamp":"2026-02-13T21:36:12Z","service":"redis-cache","level":"debug","message":"cache hit key=search:v3:running-shoes ttl=300s"}
+{"timestamp":"2026-02-13T21:37:50Z","service":"search-api","level":"info","message":"GET /api/search?q=water+bottle status=200 durationMs=81 hits=96 traceId=tr-3002"}
+{"timestamp":"2026-02-13T21:38:45Z","service":"search-api","level":"info","message":"deployment deploy-3301 complete commit=c91d0fe config facet aggregation enabled for category_path.raw query hint removed"}
+{"timestamp":"2026-02-13T21:41:09Z","service":"search-api","level":"debug","message":"query planner using index products_sku_idx for term query"}
+{"timestamp":"2026-02-13T21:43:30Z","service":"search-api","level":"warn","message":"query planner: no usable index for aggregation on category_path.raw; falling back to full collection scan on products"}
+{"timestamp":"2026-02-13T21:45:22Z","service":"search-api","level":"warn","message":"full scan on products took 2140ms candidate_docs=4820000 heap_used=1180MiB"}
+{"timestamp":"2026-02-13T21:46:04Z","service":"storefront-api","level":"warn","message":"search-api p95 latency rising to 3200ms for route /api/catalog/search"}
+{"timestamp":"2026-02-13T21:46:55Z","service":"search-api","level":"warn","message":"full collection scan started query=category facet field=category_path.raw candidate_docs=4820000"}
+{"timestamp":"2026-02-13T21:47:02Z","service":"search-api","level":"error","message":"search query failed: heap usage 93% (1960MiB/2048MiB) while materializing full scan results for category_path.raw"}
+{"timestamp":"2026-02-13T21:47:18Z","service":"search-api","level":"error","message":"V8 heap pressure: allocation failed - JavaScript heap out of memory during aggregation query"}
+{"timestamp":"2026-02-13T21:47:51Z","service":"search-api","level":"error","message":"HTTP 500 handled GET /api/search?q=running+shoes reason=query_execution_oom traceId=tr-3003"}
+{"timestamp":"2026-02-13T21:48:12Z","service":"elasticsearch-primary","level":"warn","message":"slow query on products scan took 6840ms shard=2; lucene heap stable 43%"}
+{"timestamp":"2026-02-13T21:49:40Z","service":"search-api","level":"fatal","message":"OOMKilled container search-api-7d9c4 restarted: memory_rss_mb exceeded limit 2048MiB"}
+{"timestamp":"2026-02-13T21:50:05Z","service":"storefront-api","level":"warn","message":"upstream search-api returned status=500 route=/api/catalog/search errorRate=27%"}
+{"timestamp":"2026-02-13T21:51:20Z","service":"search-api","level":"info","message":"container started version 4.12.0 commit=c91d0fe; warming caches"}
+{"timestamp":"2026-02-13T21:52:14Z","service":"search-api","level":"warn","message":"query planner: no usable index for aggregation on category_path.raw; falling back to full collection scan on products"}
+{"timestamp":"2026-02-13T21:53:30Z","service":"search-api","level":"error","message":"HTTP 500 handled GET /api/search?q=desk+lamp reason=query_execution_oom traceId=tr-3004"}
+{"timestamp":"2026-02-13T21:54:02Z","service":"search-api","level":"fatal","message":"OOMKilled container search-api-7d9c4 restarted: memory_rss_mb exceeded limit 2048MiB (restart count=2)"}
+{"timestamp":"2026-02-13T21:56:45Z","service":"storefront-api","level":"info","message":"GET /api/catalog/items status=200 upstream=search-api durationMs=140"}
+{"timestamp":"2026-02-13T21:58:10Z","service":"redis-cache","level":"debug","message":"cache miss key=search:v3:desk-lamp ttl=300s"}
+{"timestamp":"2026-02-13T22:00:30Z","service":"search-api","level":"warn","message":"full scan on products took 3920ms candidate_docs=4820000 heap_used=1010MiB"}
+{"timestamp":"2026-02-13T22:03:15Z","service":"search-api","level":"error","message":"V8 heap pressure: allocation failed - JavaScript heap out of memory during aggregation query"}
+{"timestamp":"2026-02-13T22:04:40Z","service":"elasticsearch-primary","level":"info","message":"cluster health green nodes=6 active_shards=24 jvm_heap_used=44%"}

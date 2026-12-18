@@ -1,0 +1,110 @@
+{
+  "incidentId": "inc-005",
+  "window": {
+    "start": "2026-02-15T06:05:00Z",
+    "end": "2026-02-15T06:50:00Z"
+  },
+  "series": [
+    {
+      "service": "inventory-sync",
+      "metric": "deadlock_rate_per_min",
+      "unit": "deadlocks/min",
+      "description": "Database deadlocks encountered per minute while applying inventory sync batches.",
+      "points": [
+        { "timestamp": "2026-02-15T06:05:00Z", "value": 0 },
+        { "timestamp": "2026-02-15T06:15:00Z", "value": 0 },
+        { "timestamp": "2026-02-15T06:20:00Z", "value": 0 },
+        { "timestamp": "2026-02-15T06:25:00Z", "value": 0 },
+        { "timestamp": "2026-02-15T06:30:00Z", "value": 0 },
+        { "timestamp": "2026-02-15T06:31:00Z", "value": 18 },
+        { "timestamp": "2026-02-15T06:35:00Z", "value": 21 },
+        { "timestamp": "2026-02-15T06:40:00Z", "value": 19 },
+        { "timestamp": "2026-02-15T06:45:00Z", "value": 17 },
+        { "timestamp": "2026-02-15T06:50:00Z", "value": 16 }
+      ]
+    },
+    {
+      "service": "inventory-sync",
+      "metric": "sync_batch_duration_ms_p95",
+      "unit": "milliseconds",
+      "description": "95th percentile time to apply one inventory sync batch.",
+      "points": [
+        { "timestamp": "2026-02-15T06:05:00Z", "value": 408 },
+        { "timestamp": "2026-02-15T06:15:00Z", "value": 415 },
+        { "timestamp": "2026-02-15T06:18:00Z", "value": 420 },
+        { "timestamp": "2026-02-15T06:24:00Z", "value": 520 },
+        { "timestamp": "2026-02-15T06:28:00Z", "value": 1180 },
+        { "timestamp": "2026-02-15T06:31:00Z", "value": 5140 },
+        { "timestamp": "2026-02-15T06:35:00Z", "value": 5410 },
+        { "timestamp": "2026-02-15T06:40:00Z", "value": 5360 },
+        { "timestamp": "2026-02-15T06:45:00Z", "value": 5290 },
+        { "timestamp": "2026-02-15T06:50:00Z", "value": 5180 }
+      ]
+    },
+    {
+      "service": "inventory-sync",
+      "metric": "failed_sync_batches_total",
+      "unit": "batches",
+      "description": "Cumulative inventory sync batches that exhausted deadlock retries.",
+      "points": [
+        { "timestamp": "2026-02-15T06:05:00Z", "value": 0 },
+        { "timestamp": "2026-02-15T06:30:00Z", "value": 0 },
+        { "timestamp": "2026-02-15T06:31:00Z", "value": 4 },
+        { "timestamp": "2026-02-15T06:35:00Z", "value": 19 },
+        { "timestamp": "2026-02-15T06:40:00Z", "value": 33 },
+        { "timestamp": "2026-02-15T06:45:00Z", "value": 42 },
+        { "timestamp": "2026-02-15T06:50:00Z", "value": 47 }
+      ]
+    },
+    {
+      "service": "inventory-sync",
+      "metric": "inventory_sync_lag_seconds",
+      "unit": "seconds",
+      "description": "Age of the oldest unapplied inventory update in the sync pipeline.",
+      "points": [
+        { "timestamp": "2026-02-15T06:05:00Z", "value": 11 },
+        { "timestamp": "2026-02-15T06:15:00Z", "value": 13 },
+        { "timestamp": "2026-02-15T06:20:00Z", "value": 15 },
+        { "timestamp": "2026-02-15T06:25:00Z", "value": 21 },
+        { "timestamp": "2026-02-15T06:30:00Z", "value": 38 },
+        { "timestamp": "2026-02-15T06:31:00Z", "value": 64 },
+        { "timestamp": "2026-02-15T06:32:00Z", "value": 188 },
+        { "timestamp": "2026-02-15T06:35:00Z", "value": 412 },
+        { "timestamp": "2026-02-15T06:40:00Z", "value": 540 },
+        { "timestamp": "2026-02-15T06:45:00Z", "value": 612 },
+        { "timestamp": "2026-02-15T06:50:00Z", "value": 648 }
+      ]
+    },
+    {
+      "service": "inventory-sync",
+      "metric": "batch_retry_rate",
+      "unit": "ratio",
+      "description": "Share of inventory sync batches requiring deadlock retry handling.",
+      "points": [
+        { "timestamp": "2026-02-15T06:05:00Z", "value": 0.001 },
+        { "timestamp": "2026-02-15T06:20:00Z", "value": 0.002 },
+        { "timestamp": "2026-02-15T06:30:00Z", "value": 0.004 },
+        { "timestamp": "2026-02-15T06:31:00Z", "value": 0.26 },
+        { "timestamp": "2026-02-15T06:35:00Z", "value": 0.34 },
+        { "timestamp": "2026-02-15T06:40:00Z", "value": 0.31 },
+        { "timestamp": "2026-02-15T06:50:00Z", "value": 0.29 }
+      ]
+    },
+    {
+      "service": "postgres-inventory",
+      "metric": "db_lock_wait_ms_p95",
+      "unit": "milliseconds",
+      "description": "95th percentile lock wait duration in postgres-inventory.",
+      "points": [
+        { "timestamp": "2026-02-15T06:05:00Z", "value": 4 },
+        { "timestamp": "2026-02-15T06:20:00Z", "value": 5 },
+        { "timestamp": "2026-02-15T06:30:00Z", "value": 18 },
+        { "timestamp": "2026-02-15T06:31:00Z", "value": 2080 },
+        { "timestamp": "2026-02-15T06:35:00Z", "value": 2140 },
+        { "timestamp": "2026-02-15T06:40:00Z", "value": 2010 },
+        { "timestamp": "2026-02-15T06:45:00Z", "value": 1940 },
+        { "timestamp": "2026-02-15T06:50:00Z", "value": 1890 }
+      ]
+    }
+  ]
+}

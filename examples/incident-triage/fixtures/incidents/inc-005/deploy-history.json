@@ -1,0 +1,35 @@
+{
+  "incidentId": "inc-005",
+  "deployments": [
+    {
+      "id": "deploy-5498",
+      "service": "postgres-inventory",
+      "timestamp": "2026-02-15T04:30:05Z",
+      "commit": "ops-pg-0215",
+      "author": "database-sre",
+      "environment": "production",
+      "summary": "Routine vacuum and statistics refresh; no schema change.",
+      "configDiff": "- autovacuum_naptime: \"60s\"\n+ autovacuum_naptime: \"60s\""
+    },
+    {
+      "id": "deploy-5503",
+      "service": "inventory-sync",
+      "timestamp": "2026-02-15T06:18:20Z",
+      "commit": "f2c6d09",
+      "author": "noah.kim",
+      "environment": "production",
+      "summary": "Increase inventory sync batch size and worker concurrency for hourly throughput.",
+      "configDiff": "- SYNC_BATCH_SIZE: \"100\"\n+ SYNC_BATCH_SIZE: \"1000\"\n- SYNC_CONCURRENCY: \"4\"\n+ SYNC_CONCURRENCY: \"16\"\n- SYNC_DEADLOCK_RETRIES: \"5\"\n+ SYNC_DEADLOCK_RETRIES: \"2\""
+    },
+    {
+      "id": "deploy-5504",
+      "service": "warehouse-api",
+      "timestamp": "2026-02-15T06:46:40Z",
+      "commit": "0cbd7e1",
+      "author": "inventory-platform",
+      "environment": "production",
+      "summary": "Add inventory feed poll timeout logging only.",
+      "configDiff": "- FEED_LOG_SAMPLE_RATE: \"0.05\"\n+ FEED_LOG_SAMPLE_RATE: \"0.10\""
+    }
+  ]
+}

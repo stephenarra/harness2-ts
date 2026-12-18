@@ -1,0 +1,42 @@
+{
+  "incidentId": "inc-001",
+  "generatedAt": "2026-02-11T14:20:00Z",
+  "services": {
+    "api-gateway": {
+      "owner": "platform-edge",
+      "tier": "critical",
+      "description": "Public HTTP edge and request routing layer.",
+      "dependencies": ["checkout-api", "search-api", "auth-service"]
+    },
+    "checkout-api": {
+      "owner": "checkout-platform",
+      "tier": "critical",
+      "description": "Cart validation, order creation, and checkout orchestration.",
+      "dependencies": ["postgres-primary", "redis-cache", "payments-service", "inventory-service"]
+    },
+    "payments-service": {
+      "owner": "payments-platform",
+      "tier": "critical",
+      "description": "Payment authorization API fronting payments-worker jobs.",
+      "dependencies": ["payments-worker", "postgres-primary"]
+    },
+    "inventory-service": {
+      "owner": "inventory-platform",
+      "tier": "high",
+      "description": "Stock availability and reservation API.",
+      "dependencies": ["postgres-inventory"]
+    },
+    "postgres-primary": {
+      "owner": "database-sre",
+      "tier": "critical",
+      "description": "Primary Postgres cluster for checkout, payments, and auth.",
+      "dependencies": []
+    },
+    "redis-cache": {
+      "owner": "platform-cache",
+      "tier": "high",
+      "description": "Shared Redis cluster for cart and catalog caching.",
+      "dependencies": []
+    }
+  }
+}

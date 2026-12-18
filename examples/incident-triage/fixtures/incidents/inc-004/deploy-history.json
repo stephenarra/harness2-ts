@@ -1,0 +1,35 @@
+{
+  "incidentId": "inc-004",
+  "deployments": [
+    {
+      "id": "deploy-4405",
+      "service": "redis-sessions",
+      "timestamp": "2026-02-14T14:02:18Z",
+      "commit": "ops-redis-0214",
+      "author": "platform-cache",
+      "environment": "production",
+      "summary": "Routine Redis maintenance window; no capacity or policy change.",
+      "configDiff": "- maintenance_window: \"false\"\n+ maintenance_window: \"true\""
+    },
+    {
+      "id": "deploy-4412",
+      "service": "auth-service",
+      "timestamp": "2026-02-14T18:12:30Z",
+      "commit": "e5a7b41",
+      "author": "priya.nair",
+      "environment": "production",
+      "summary": "Enable persistent token denylist writes for logout revocation.",
+      "configDiff": "- TOKEN_DENYLIST_ENABLED: \"false\"\n+ TOKEN_DENYLIST_ENABLED: \"true\"\n- TOKEN_DENYLIST_TTL_SECONDS: \"-1\"\n+ TOKEN_DENYLIST_TTL_SECONDS: \"0\"\n- DENYLIST_BACKFILL_ENABLED: \"false\"\n+ DENYLIST_BACKFILL_ENABLED: \"true\""
+    },
+    {
+      "id": "deploy-4413",
+      "service": "api-gateway",
+      "timestamp": "2026-02-14T18:40:12Z",
+      "commit": "9ad3e61",
+      "author": "platform-edge",
+      "environment": "production",
+      "summary": "Raise gateway auth failure alert threshold while incident is investigated.",
+      "configDiff": "- AUTH_401_ALERT_THRESHOLD: \"0.05\"\n+ AUTH_401_ALERT_THRESHOLD: \"0.40\""
+    }
+  ]
+}

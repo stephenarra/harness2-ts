@@ -1,0 +1,27 @@
+{"timestamp":"2026-02-12T08:45:10Z","service":"payments-worker","level":"info","message":"worker heartbeat ok queue=payments.default concurrency=8 lag=3"}
+{"timestamp":"2026-02-12T08:47:32Z","service":"payments-worker","level":"info","message":"payment job jobId=pay-77001 authorized via payments-gateway durationMs=284"}
+{"timestamp":"2026-02-12T08:50:04Z","service":"postgres-primary","level":"info","message":"checkpoint complete write_lag_ms=5 active_connections=18 max_connections=200"}
+{"timestamp":"2026-02-12T08:52:51Z","service":"payments-worker","level":"debug","message":"gateway client connection reused tls_version=TLSv1.2 cipher=TLS_AES_256_GCM_SHA384"}
+{"timestamp":"2026-02-12T08:56:18Z","service":"checkout-api","level":"info","message":"POST /api/checkout/confirm status=200 durationMs=242 traceId=tr-2001"}
+{"timestamp":"2026-02-12T08:58:42Z","service":"kafka-events","level":"info","message":"consumer group payments-worker rebalanced partitions=8 stable=true"}
+{"timestamp":"2026-02-12T09:01:05Z","service":"payments-worker","level":"info","message":"payment job jobId=pay-77002 authorized via payments-gateway durationMs=271"}
+{"timestamp":"2026-02-12T09:04:10Z","service":"payments-worker","level":"info","message":"deployment deploy-9098 complete commit=d4e8a10 config GATEWAY_TLS_VERIFY=pinned GATEWAY_CA_BUNDLE=gateway-ca-2024.pem"}
+{"timestamp":"2026-02-12T09:06:29Z","service":"payments-worker","level":"debug","message":"gateway client loaded pinned CA bundle gateway-ca-2024.pem issuer=Gateway CA 2024"}
+{"timestamp":"2026-02-12T09:08:14Z","service":"payments-worker","level":"info","message":"payment job jobId=pay-77003 authorized via payments-gateway durationMs=295"}
+{"timestamp":"2026-02-12T09:09:50Z","service":"payments-service","level":"info","message":"authorize payment status=approved provider=payments-worker durationMs=301"}
+{"timestamp":"2026-02-12T09:11:30Z","service":"payments-gateway","level":"info","message":"upstream gateway change vendor-tls-2026-02 applied: certificate serial 9f:2e:71 issuer Gateway CA 2026 min_version=TLSv1.3"}
+{"timestamp":"2026-02-12T09:12:05Z","service":"payments-worker","level":"warn","message":"tls handshake failed to payments-gateway: x509: certificate signed by unknown authority (issuer=Gateway CA 2026, pinned bundle=gateway-ca-2024.pem)"}
+{"timestamp":"2026-02-12T09:12:07Z","service":"payments-worker","level":"warn","message":"tls handshake failed to payments-gateway: TLS handshake timeout after 2000ms retrying with backoff"}
+{"timestamp":"2026-02-12T09:13:21Z","service":"payments-worker","level":"error","message":"upstream payments-gateway request failed: TLS handshake timeout after 10000ms (certificate verify failed: unknown authority) jobId=pay-77004"}
+{"timestamp":"2026-02-12T09:14:01Z","service":"payments-worker","level":"error","message":"upstream payments-gateway request failed: TLS handshake timeout after 10000ms jobId=pay-77005 traceId=tr-2002"}
+{"timestamp":"2026-02-12T09:14:02Z","service":"payments-worker","level":"error","message":"upstream payments-gateway request failed: x509 certificate signed by unknown authority issuer=Gateway CA 2026 jobId=pay-77006"}
+{"timestamp":"2026-02-12T09:14:18Z","service":"payments-worker","level":"warn","message":"retrying payment job jobId=pay-77005 attempt=2/5 queueDepth=1420"}
+{"timestamp":"2026-02-12T09:14:44Z","service":"payments-worker","level":"warn","message":"retrying payment job jobId=pay-77006 attempt=3/5 queueDepth=2380"}
+{"timestamp":"2026-02-12T09:15:09Z","service":"payments-service","level":"warn","message":"upstream payments-worker latency elevated: authorize requests timing out after 10000ms"}
+{"timestamp":"2026-02-12T09:15:42Z","service":"payments-worker","level":"error","message":"payment job failed after retries jobId=pay-77004 reason=upstream_tls_handshake_timeout attempts=5"}
+{"timestamp":"2026-02-12T09:16:20Z","service":"checkout-api","level":"warn","message":"payment authorization timeout for orderId=ord-9921; holding checkout response"}
+{"timestamp":"2026-02-12T09:17:04Z","service":"payments-worker","level":"fatal","message":"job backlog critical queueDepth=8400 oldestJobAgeSeconds=412; gateway TLS handshakes failing 100%"}
+{"timestamp":"2026-02-12T09:19:33Z","service":"postgres-primary","level":"info","message":"connection stats active_connections=21 max_connections=200 healthy=true"}
+{"timestamp":"2026-02-12T09:22:10Z","service":"kafka-events","level":"info","message":"consumer group payments-worker lag increasing partitions=8 lag=12940"}
+{"timestamp":"2026-02-12T09:27:48Z","service":"payments-worker","level":"error","message":"upstream payments-gateway request failed: TLS handshake timeout after 10000ms jobId=pay-77012"}
+{"timestamp":"2026-02-12T09:32:15Z","service":"payments-service","level":"warn","message":"authorize payment p95 latency 10000ms errorRate=46%"}

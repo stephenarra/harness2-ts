@@ -1,0 +1,104 @@
+{
+  "incidentId": "inc-002",
+  "window": {
+    "start": "2026-02-12T08:45:00Z",
+    "end": "2026-02-12T09:35:00Z"
+  },
+  "series": [
+    {
+      "service": "payments-worker",
+      "metric": "upstream_timeout_rate",
+      "unit": "ratio",
+      "description": "Share of payments-gateway calls from payments-worker that time out.",
+      "points": [
+        { "timestamp": "2026-02-12T08:45:00Z", "value": 0.002 },
+        { "timestamp": "2026-02-12T08:55:00Z", "value": 0.001 },
+        { "timestamp": "2026-02-12T09:05:00Z", "value": 0.003 },
+        { "timestamp": "2026-02-12T09:10:00Z", "value": 0.002 },
+        { "timestamp": "2026-02-12T09:12:00Z", "value": 0.28 },
+        { "timestamp": "2026-02-12T09:14:00Z", "value": 0.51 },
+        { "timestamp": "2026-02-12T09:18:00Z", "value": 0.49 },
+        { "timestamp": "2026-02-12T09:24:00Z", "value": 0.47 },
+        { "timestamp": "2026-02-12T09:30:00Z", "value": 0.46 },
+        { "timestamp": "2026-02-12T09:35:00Z", "value": 0.45 }
+      ]
+    },
+    {
+      "service": "payments-worker",
+      "metric": "tls_handshake_failure_count",
+      "unit": "failures/min",
+      "description": "TLS handshake failures observed by payments-worker when connecting to payments-gateway.",
+      "points": [
+        { "timestamp": "2026-02-12T08:45:00Z", "value": 0 },
+        { "timestamp": "2026-02-12T09:05:00Z", "value": 0 },
+        { "timestamp": "2026-02-12T09:12:00Z", "value": 44 },
+        { "timestamp": "2026-02-12T09:14:00Z", "value": 182 },
+        { "timestamp": "2026-02-12T09:18:00Z", "value": 176 },
+        { "timestamp": "2026-02-12T09:24:00Z", "value": 169 },
+        { "timestamp": "2026-02-12T09:30:00Z", "value": 164 },
+        { "timestamp": "2026-02-12T09:35:00Z", "value": 160 }
+      ]
+    },
+    {
+      "service": "payments-worker",
+      "metric": "job_queue_depth",
+      "unit": "jobs",
+      "description": "Pending payment jobs in the payments-worker queue.",
+      "points": [
+        { "timestamp": "2026-02-12T08:45:00Z", "value": 118 },
+        { "timestamp": "2026-02-12T08:55:00Z", "value": 131 },
+        { "timestamp": "2026-02-12T09:05:00Z", "value": 146 },
+        { "timestamp": "2026-02-12T09:10:00Z", "value": 172 },
+        { "timestamp": "2026-02-12T09:12:00Z", "value": 940 },
+        { "timestamp": "2026-02-12T09:14:00Z", "value": 3120 },
+        { "timestamp": "2026-02-12T09:18:00Z", "value": 6240 },
+        { "timestamp": "2026-02-12T09:24:00Z", "value": 8120 },
+        { "timestamp": "2026-02-12T09:30:00Z", "value": 8640 },
+        { "timestamp": "2026-02-12T09:35:00Z", "value": 8910 }
+      ]
+    },
+    {
+      "service": "payments-worker",
+      "metric": "gateway_upstream_latency_ms_p95",
+      "unit": "milliseconds",
+      "description": "95th percentile latency of payments-gateway calls from payments-worker.",
+      "points": [
+        { "timestamp": "2026-02-12T08:45:00Z", "value": 292 },
+        { "timestamp": "2026-02-12T09:05:00Z", "value": 305 },
+        { "timestamp": "2026-02-12T09:10:00Z", "value": 311 },
+        { "timestamp": "2026-02-12T09:12:00Z", "value": 2140 },
+        { "timestamp": "2026-02-12T09:14:00Z", "value": 9460 },
+        { "timestamp": "2026-02-12T09:18:00Z", "value": 10020 },
+        { "timestamp": "2026-02-12T09:24:00Z", "value": 9980 },
+        { "timestamp": "2026-02-12T09:35:00Z", "value": 9970 }
+      ]
+    },
+    {
+      "service": "payments-worker",
+      "metric": "retry_rate",
+      "unit": "ratio",
+      "description": "Share of payment jobs entering retry handling.",
+      "points": [
+        { "timestamp": "2026-02-12T08:45:00Z", "value": 0.004 },
+        { "timestamp": "2026-02-12T09:05:00Z", "value": 0.006 },
+        { "timestamp": "2026-02-12T09:12:00Z", "value": 0.24 },
+        { "timestamp": "2026-02-12T09:14:00Z", "value": 0.53 },
+        { "timestamp": "2026-02-12T09:24:00Z", "value": 0.48 },
+        { "timestamp": "2026-02-12T09:35:00Z", "value": 0.46 }
+      ]
+    },
+    {
+      "service": "payments-service",
+      "metric": "request_latency_ms_p95",
+      "unit": "milliseconds",
+      "description": "95th percentile payments-service authorization latency.",
+      "points": [
+        { "timestamp": "2026-02-12T08:45:00Z", "value": 315 },
+        { "timestamp": "2026-02-12T09:05:00Z", "value": 328 },
+        { "timestamp": "2026-02-12T09:14:00Z", "value": 10010 },
+        { "timestamp": "2026-02-12T09:24:00Z", "value": 10040 },
+        { "timestamp": "2026-02-12T09:35:00Z", "value": 10020 }
+      ]
+    }
+  ]
+}
