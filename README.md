@@ -1,6 +1,6 @@
 # harness2-ts
 
-**Label-free recursive agent harnessing for TypeScript agents.**
+**Label-free recursive agent harnessing for TypeScript agents**, inspired by Google Research's [Harness² (`google-research/harness2`)](https://github.com/google-research/harness2).
 
 `harness2-ts` improves an agent's runtime harness — instructions, guardrails, tool guidance, skills, and memory — without hand-labeled training data. Each optimization loop runs a **Propose → Probe → Compose → Reflect** cycle: candidate harness patches are proposed, executed against real tasks in isolation, compared behaviorally to a reference run, composed only when they earn adoption, and reflected into evidence-gated lessons that persist for future runs.
 
